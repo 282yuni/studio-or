@@ -640,16 +640,17 @@
       font-weight: 700;
       color: var(--muted);
     }
-    .ladder span {
+    .lstep { display: inline-flex; align-items: center; gap: 5px; }
+    .lstep span {
       border: 1px solid var(--line-soft);
       background: rgba(255, 255, 255, 0.04);
       border-radius: 999px;
       padding: 4px 9px;
       white-space: nowrap;
     }
-    .ladder span b { color: var(--gold-bright); font-weight: 800; margin-left: 3px; }
-    .ladder span.is-now { border-color: var(--gold); background: rgba(216, 180, 103, 0.14); }
-    .ladder i { font-style: normal; color: var(--gold); font-size: 11px; }
+    .lstep span b { color: var(--gold-bright); font-weight: 800; margin-left: 3px; }
+    .lstep.is-now span { border-color: var(--gold); background: rgba(216, 180, 103, 0.14); }
+    .lstep i { font-style: normal; color: var(--gold); font-size: 11px; }
     .single-note { margin: 0; font-size: 11px; color: rgba(164, 179, 172, 0.85); line-height: 1.45; }
     @media (min-width: 720px) {
       .single-note { grid-column: 1 / -1; }
@@ -989,7 +990,9 @@
           <p class="single-desc">무료 샘플 이후 <strong>바로 월 99만 원</strong>이 부담스럽다면, <strong>1편씩 가볍게</strong> 추가 테스트가 가능합니다.</p>
         </div>
         <div class="ladder" aria-label="가격 사다리: 무료 샘플 0원, 단건 테스트 3만 원~, 월간 패키지 99만 원~">
-          <span>무료 샘플<b>0원</b></span><i>→</i><span class="is-now">단건 테스트<b>3만 원~</b></span><i>→</i><span>월간 패키지<b>99만 원~</b></span>
+          <span class="lstep"><span>무료 샘플<b>0원</b></span><i>→</i></span>
+          <span class="lstep is-now"><span>단건 테스트<b>3만 원~</b></span><i>→</i></span>
+          <span class="lstep"><span>월간 패키지<b>99만 원~</b></span></span>
         </div>
         <p class="single-note">※ 크몽 #917653 「3초 후킹 숏폼 릴스 쇼츠 기획 제작 편집」에서도 1편 30,000원~ 같은 가격으로 주문하실 수 있습니다.</p>
       </div>
