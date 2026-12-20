@@ -1,9 +1,16 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>스튜디오 오르 | 하이엔드 숏폼·전환 설계</title>
+  <title>스튜디오 오르 | 촬영 없이 사진만으로 15초 맞춤 릴스 1편 무료 제작</title>
+  <meta name="description" content="병·의원·뷰티샵·스토어 사장님, 제품·매장 사진 2~3장만 보내면 3영업일 안에 15초 맞춤 릴스 1편 완성본을 무료로 드립니다. 계약 전이어도 무료, 상담 후 결제 의무 없음." />
+  <meta property="og:title" content="촬영 없이 사진만으로, 15초 맞춤 릴스 1편 무료 제작 | 스튜디오 오르" />
+  <meta property="og:description" content="병·의원·뷰티샵·스토어 사장님, 사진 2~3장만 보내면 3영업일 안에 15초 맞춤 릴스 1편 무료 제작." />
+  <meta property="og:image" content="https://282yuni.github.io/studio-or/poster-hospital.webp" />
+  <meta property="og:url" content="https://282yuni.github.io/studio-or/" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="logo.webp" />
   <style>
     :root {
       --bg: #0B1411;
@@ -17,22 +24,24 @@
       --line-soft: rgba(255, 255, 255, 0.08);
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     html, body {
       margin: 0;
       padding: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.65;
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Noto Sans KR", sans-serif;
+      line-height: 1.6;
       word-break: keep-all;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
+    img, video { max-width: 100%; }
     .wrap {
       max-width: 1060px;
       margin: 0 auto;
-      padding: 18px 18px calc(52px + env(safe-area-inset-bottom));
+      padding: 14px 16px calc(44px + env(safe-area-inset-bottom));
     }
 
     /* Top Bar */
@@ -40,44 +49,35 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 16px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--line-soft);
-      margin-bottom: 22px;
-      gap: 12px;
+      margin-bottom: 14px;
+      gap: 10px;
     }
-    .brand-lockup {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand-lockup { display: flex; align-items: center; gap: 10px; }
     .brand-lockup img {
-      width: 44px;
-      height: 44px;
-      border-radius: 11px;
+      width: 38px; height: 38px;
+      border-radius: 10px;
       object-fit: cover;
       border: 1.5px solid var(--gold);
-      box-shadow: 0 4px 16px rgba(216, 180, 103, 0.2);
+      box-shadow: 0 4px 14px rgba(216, 180, 103, 0.2);
     }
     .brand-en {
-      font-family: "Bodoni Moda", Hahmlet, serif;
-      font-size: 11px;
+      font-size: 10px;
       letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--gold);
     }
-    .brand-ko {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
+    .brand-ko { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
     .top-link {
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--gold-bright);
-      padding: 7px 13px;
+      padding: 7px 12px;
       border-radius: 999px;
       border: 1px solid var(--line);
       background: rgba(216, 180, 103, 0.08);
+      white-space: nowrap;
     }
 
     /* Hero */
@@ -85,41 +85,42 @@
       position: relative;
       overflow: hidden;
       background:
-        radial-gradient(circle at 85% 15%, rgba(216, 180, 103, 0.18), transparent 48%),
-        radial-gradient(circle at 10% 90%, rgba(26, 88, 68, 0.45), transparent 52%),
+        radial-gradient(circle at 85% 12%, rgba(216, 180, 103, 0.2), transparent 46%),
+        radial-gradient(circle at 8% 95%, rgba(26, 88, 68, 0.45), transparent 50%),
         linear-gradient(155deg, #0E261E 0%, #091310 100%);
-      border-radius: 24px;
-      padding: 36px 24px;
+      border-radius: 20px;
+      padding: 20px 18px 22px;
       border: 1px solid var(--line);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
     @media (min-width: 740px) {
-      .hero { padding: 54px 48px; }
+      .hero { padding: 46px 44px 42px; border-radius: 24px; }
     }
     .hero-kicker {
       display: inline-block;
-      font-family: "Bodoni Moda", serif;
-      font-size: 11.5px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
       color: var(--gold-bright);
-      padding: 5px 12px;
+      padding: 4px 10px;
       border: 1px solid var(--line);
       border-radius: 999px;
       background: rgba(216, 180, 103, 0.08);
-      margin-bottom: 18px;
+      margin-bottom: 10px;
     }
     .hero h1 {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 900;
-      line-height: 1.28;
-      letter-spacing: -0.03em;
-      margin: 0 0 14px;
+      line-height: 1.24;
+      letter-spacing: -0.035em;
+      margin: 0 0 10px;
     }
     .hero h1 .accent {
       background: linear-gradient(90deg, #F4DA9B 0%, #D4A952 100%);
       -webkit-background-clip: text;
+      background-clip: text;
       -webkit-text-fill-color: transparent;
+      color: #EBC983;
     }
     @media (min-width: 740px) {
       .hero h1 { font-size: 42px; }
@@ -127,58 +128,55 @@
     .hero-sub {
       max-width: 620px;
       margin: 0;
-      font-size: 15px;
-      line-height: 1.7;
-      color: rgba(245, 242, 235, 0.86);
+      font-size: 14.5px;
+      line-height: 1.58;
+      color: rgba(245, 242, 235, 0.88);
     }
-    .hero-sub + .hero-sub {
-      margin-top: 10px;
-    }
-    .hero-pillars {
-      margin-top: 28px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-    @media (min-width: 740px) {
-      .hero-pillars {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-    .pillar {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--line-soft);
-      border-radius: 14px;
-      padding: 14px 16px;
-    }
-    .pillar strong {
-      display: block;
-      font-size: 12px;
-      color: var(--gold-bright);
-      letter-spacing: 0.04em;
-      margin-bottom: 3px;
-    }
-    .pillar span {
-      font-size: 13.5px;
-      color: var(--text);
-      font-weight: 600;
-    }
-    .cta-row {
+    .hero-sub strong { color: var(--gold-bright); font-weight: 800; }
+    .hero-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 28px;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line-soft);
+      border-radius: 999px;
+      padding: 4px 9px;
+      white-space: nowrap;
+    }
+    .chip::before { content: "✓ "; color: var(--gold); }
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    @media (min-width: 740px) {
+      .cta-stack { flex-direction: row; max-width: 640px; }
     }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 13px 22px;
+      padding: 13px 20px;
       border-radius: 12px;
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 800;
       letter-spacing: -0.01em;
+      text-align: center;
+      cursor: pointer;
+      border: 0;
+      font-family: inherit;
+      line-height: 1.3;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
+    .btn:active { transform: scale(0.985); }
+    .btn-full { width: 100%; }
     .btn-gold {
       background: linear-gradient(135deg, #F0D28A 0%, #C89B45 100%);
       color: #0B1411;
@@ -189,88 +187,239 @@
       color: var(--text);
       background: rgba(255, 255, 255, 0.04);
     }
+    .btn-sm { padding: 9px 14px; font-size: 13px; border-radius: 10px; }
+
+    /* Free sample steps */
+    .steps {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 16px 14px;
+    }
+    .steps-title {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--gold-bright);
+      letter-spacing: -0.02em;
+    }
+    .steps-title span { color: var(--muted); font-weight: 600; font-size: 12px; margin-left: 6px; }
+    .steps-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+    .steps-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: rgba(245, 242, 235, 0.86);
+    }
+    .steps-list .step-n {
+      flex: 0 0 auto;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 1px 6px;
+      margin-top: 2px;
+    }
+    .steps-list strong { color: var(--text); font-weight: 800; }
 
     /* Section */
-    .section {
-      margin-top: 48px;
-    }
-    .sec-head {
-      margin-bottom: 20px;
-    }
+    .section { margin-top: 40px; }
+    .sec-head { margin-bottom: 16px; }
     .sec-num {
-      font-family: "Bodoni Moda", serif;
-      font-size: 12px;
-      letter-spacing: 0.18em;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
       color: var(--gold);
       text-transform: uppercase;
       display: block;
       margin-bottom: 4px;
     }
     .sec-title {
-      font-size: 23px;
+      font-size: 22px;
       font-weight: 900;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
       margin: 0 0 4px;
+      line-height: 1.3;
     }
-    .sec-sub {
-      margin: 0;
-      font-size: 14px;
-      color: var(--muted);
-    }
+    .sec-sub { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+    .sec-sub strong { color: var(--text); }
 
-    /* 2x2 Reel Grid */
+    /* Apply form */
+    .apply-section {
+      margin-top: 22px;
+      background:
+        radial-gradient(circle at 90% 0%, rgba(216, 180, 103, 0.14), transparent 50%),
+        linear-gradient(160deg, #14312A 0%, #0E1F1A 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 20px;
+      padding: 20px 16px 18px;
+      scroll-margin-top: 12px;
+    }
+    .apply-section .sec-title { color: var(--gold-bright); }
+    .apply-form { display: grid; gap: 10px; }
+    .field { display: grid; gap: 4px; }
+    .field-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .field-label em {
+      font-style: normal;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #0B1411;
+      background: var(--gold);
+      border-radius: 4px;
+      padding: 1px 5px;
+      margin-left: 4px;
+      vertical-align: 1px;
+    }
+    .field-label em.opt { background: rgba(255, 255, 255, 0.14); color: var(--muted); }
+    .field input, .field textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px; /* iOS 자동 확대 방지 */
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 11px 12px;
+      line-height: 1.4;
+      outline: none;
+      resize: vertical;
+    }
+    .field input::placeholder, .field textarea::placeholder { color: rgba(164, 179, 172, 0.75); }
+    .field input:focus, .field textarea:focus { border-color: var(--gold); background: rgba(255, 255, 255, 0.09); }
+    .apply-error { margin: 0; font-size: 12.5px; font-weight: 700; color: #FFB4A2; }
+    .apply-actions { display: grid; gap: 8px; margin-top: 2px; }
+    .apply-note { margin: 0; font-size: 12px; color: var(--muted); }
+    .apply-note a { color: var(--gold-bright); text-decoration: underline; }
+
+    .copy-result {
+      margin-top: 14px;
+      background: rgba(6, 13, 11, 0.65);
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+      padding: 14px 12px;
+    }
+    .copy-status { font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--gold-bright); margin-bottom: 8px; }
+    .copy-preview {
+      margin: 0 0 10px;
+      padding: 10px 11px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+      user-select: all;
+      -webkit-user-select: all;
+    }
+    .copy-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .copy-help { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .copy-help strong { color: var(--text); }
+
+    /* Reels */
     .reel-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 18px;
+      gap: 16px;
     }
     @media (min-width: 680px) {
-      .reel-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      .reel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     .reel-card {
       background: var(--surface);
       border: 1px solid var(--line-soft);
-      border-radius: 20px;
+      border-radius: 18px;
       overflow: hidden;
       min-width: 0;
       display: flex;
       flex-direction: column;
     }
+    .reel-card.reel-featured { border: 1.5px solid var(--gold); }
     .video-wrap {
+      position: relative;
       background: #060B09;
-      aspect-ratio: 9 / 14;
-      max-height: 460px;
       width: 100%;
+      max-width: 300px;
+      margin: 0 auto;
+      aspect-ratio: 9 / 16;
     }
-    .video-wrap img {
+    .video-wrap video {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
+      background: #000;
     }
+    .reel-play {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 16px;
+      border: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%);
+      color: #fff;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .reel-play span {
+      font-size: 12.5px;
+      font-weight: 800;
+      background: rgba(11, 20, 17, 0.82);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      border-radius: 999px;
+      padding: 7px 14px;
+    }
+    .video-wrap.is-playing .reel-play { display: none; }
     .reel-body {
-      padding: 18px 20px 22px;
+      padding: 14px 16px 18px;
       border-top: 1px solid var(--line-soft);
     }
     .reel-cat {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.04em;
       color: var(--gold);
-      text-transform: uppercase;
       margin-bottom: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
     }
-    .reel-title {
-      font-size: 17px;
+    .tag {
+      display: inline-block;
+      font-size: 10.5px;
       font-weight: 800;
-      margin: 0 0 6px;
+      border-radius: 999px;
+      padding: 2px 8px;
+      letter-spacing: 0;
     }
-    .reel-desc {
-      font-size: 13.5px;
+    .tag-real { background: var(--gold); color: #0B1411; }
+    .tag-mood { background: rgba(255, 255, 255, 0.08); color: var(--muted); border: 1px solid var(--line-soft); }
+    .reel-title { font-size: 16.5px; font-weight: 800; margin: 0 0 6px; line-height: 1.35; }
+    .reel-desc { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.55; }
+    .reels-note {
+      margin: 10px 0 0;
+      font-size: 12px;
       color: var(--muted);
-      margin: 0;
     }
 
     /* Detail Page Feature */
@@ -278,114 +427,95 @@
       margin-top: 20px;
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 22px;
+      border-radius: 20px;
       overflow: hidden;
       display: grid;
       grid-template-columns: 1fr;
     }
     @media (min-width: 740px) {
-      .feature-card {
-        grid-template-columns: 1.05fr 1fr;
-        align-items: center;
-      }
+      .feature-card { grid-template-columns: 1.05fr 1fr; align-items: center; }
     }
     .feature-media {
       background: #09120F;
-      padding: 18px;
+      padding: 14px;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
     }
-    .feature-media img {
+    .detail-shot { margin: 0; width: 100%; }
+    .detail-main { max-width: 340px; }
+    .detail-shot img {
       width: 100%;
-      max-width: 420px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
+      height: auto;
       display: block;
+      border-radius: 10px;
+      border: 1px solid var(--line);
     }
-    .feature-copy {
-      padding: 24px 22px 28px;
+    .detail-thumbs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+      max-width: 340px;
     }
-    @media (min-width: 740px) {
-      .feature-copy { padding: 32px 34px; }
-    }
-    .feature-copy h3 {
-      font-size: 20px;
-      font-weight: 800;
-      margin: 6px 0 10px;
-    }
-    .feature-copy p {
-      font-size: 14px;
+    .detail-cap {
+      margin: 2px 0 0;
+      font-size: 11.5px;
       color: var(--muted);
-      margin: 0 0 16px;
+      text-align: center;
+      line-height: 1.45;
     }
+    .feature-copy { padding: 20px 18px 24px; }
+    @media (min-width: 740px) {
+      .feature-copy { padding: 30px 32px; }
+    }
+    .feature-copy h3 { font-size: 19px; font-weight: 800; margin: 6px 0 10px; line-height: 1.35; }
+    .feature-copy p { font-size: 13.5px; color: var(--muted); margin: 0 0 14px; line-height: 1.6; }
     .feature-points {
       list-style: none;
       padding: 0;
       margin: 0;
       display: grid;
-      gap: 8px;
-      font-size: 13.5px;
+      gap: 7px;
+      font-size: 13px;
+      line-height: 1.5;
     }
-    .feature-points li::before {
-      content: "◆ ";
-      color: var(--gold);
-      font-size: 11px;
-    }
+    .feature-points li::before { content: "◆ "; color: var(--gold); font-size: 10px; }
 
     /* Process */
     .proc-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 12px;
+      gap: 10px;
     }
     @media (min-width: 720px) {
-      .proc-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
+      .proc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
     .proc-item {
       background: var(--surface);
       border: 1px solid var(--line-soft);
-      border-radius: 16px;
-      padding: 20px 18px;
+      border-radius: 14px;
+      padding: 16px 15px;
     }
-    .proc-step {
-      font-family: "Bodoni Moda", serif;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--gold);
-      margin-bottom: 6px;
-    }
-    .proc-item h3 {
-      font-size: 15.5px;
-      font-weight: 800;
-      margin: 0 0 6px;
-    }
-    .proc-item p {
-      font-size: 13px;
-      color: var(--muted);
-      margin: 0;
-    }
+    .proc-step { font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; color: var(--gold); margin-bottom: 4px; }
+    .proc-item h3 { font-size: 15px; font-weight: 800; margin: 0 0 5px; }
+    .proc-item p { font-size: 12.5px; color: var(--muted); margin: 0; line-height: 1.5; }
 
     /* Plans */
     .plan-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 12px;
     }
     @media (min-width: 720px) {
-      .plan-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
+      .plan-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     .plan-card {
       background: var(--surface);
       border: 1px solid var(--line-soft);
-      border-radius: 18px;
-      padding: 24px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      border-radius: 16px;
+      padding: 20px 18px;
     }
     .plan-card.featured {
       border: 1.5px solid var(--gold);
@@ -393,228 +523,253 @@
     }
     .plan-label {
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
+      font-weight: 800;
+      letter-spacing: 0.08em;
       color: var(--gold-bright);
       text-transform: uppercase;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
-    .plan-name {
-      font-size: 18px;
-      font-weight: 800;
-      margin: 0;
-    }
+    .plan-name { font-size: 17px; font-weight: 800; margin: 0; }
     .plan-price {
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 900;
-      margin: 10px 0 4px;
+      margin: 8px 0 2px;
       letter-spacing: -0.02em;
       color: var(--gold-bright);
     }
+    .plan-price small { font-size: 12px; font-weight: 700; color: var(--muted); margin-left: 4px; }
     .plan-note {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--muted);
-      margin-bottom: 14px;
-      padding-bottom: 14px;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--line-soft);
     }
     .plan-list {
       list-style: none;
       padding: 0;
       margin: 0;
-      font-size: 13.5px;
+      font-size: 13px;
+      line-height: 1.5;
       display: grid;
-      gap: 8px;
+      gap: 6px;
     }
-    .plan-list li::before {
-      content: "✓ ";
-      color: var(--gold);
-      font-weight: 800;
+    .plan-list li::before { content: "✓ "; color: var(--gold); font-weight: 800; }
+    .plan-foot-note {
+      margin: 12px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
     }
+    .plan-cta { margin-top: 16px; }
 
-    /* Pilot Box */
-    .pilot-box {
-      margin-top: 34px;
-      background: linear-gradient(135deg, #16372C 0%, #0E211B 100%);
-      border: 1px solid var(--gold);
-      border-radius: 20px;
-      padding: 26px 22px;
-      display: grid;
-      gap: 16px;
-    }
-    @media (min-width: 720px) {
-      .pilot-box {
-        grid-template-columns: 1fr auto;
-        align-items: center;
-        padding: 30px 34px;
-      }
-    }
-    .pilot-box h3 {
-      margin: 0 0 6px;
-      font-size: 19px;
-      font-weight: 900;
-      color: var(--gold-bright);
-    }
-    .pilot-box p {
-      margin: 0;
-      font-size: 14px;
-      color: rgba(245, 242, 235, 0.86);
-    }
-
+    /* Footer */
     .footer {
-      margin-top: 34px;
-      padding-top: 18px;
+      margin-top: 36px;
+      padding-top: 16px;
       border-top: 1px solid var(--line-soft);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
+      display: grid;
+      gap: 6px;
       font-size: 12.5px;
       color: var(--muted);
+      line-height: 1.5;
     }
+    .footer strong { color: var(--text); }
+    .footer a { color: var(--gold-bright); text-decoration: underline; }
+    .footer-small { margin: 4px 0 0; font-size: 11.5px; color: rgba(164, 179, 172, 0.8); }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header class="topbar">
       <div class="brand-lockup">
-        <img src="logo.jpg" alt="스튜디오 오르" />
+        <img src="logo.webp" width="38" height="38" alt="스튜디오 오르 로고" />
         <div>
           <div class="brand-en">Studio Or</div>
           <div class="brand-ko">스튜디오 오르</div>
         </div>
       </div>
-      <a class="top-link" href="https://kmong.com/@아틀리에유니" target="_blank" rel="noopener">크몽 공식 프로필</a>
+      <a class="top-link" href="#apply" data-track="top_apply_click">무료 샘플 신청</a>
     </header>
 
-    <section class="hero">
-      <div class="hero-kicker">High-Conversion Creative Studio</div>
-      <h1><span class="accent">3초 만에 시선을 장악하고</span><br />매출로 이어지는 콘텐츠를 만듭니다.</h1>
-      <p class="hero-sub">예쁘기만 한 영상은 클릭에서 끝나지 않습니다.</p>
-      <p class="hero-sub"><strong>스튜디오 오르</strong>는 초반 3초 이탈을 막는 후킹 설계부터 결제·상담 전환을 끌어내는 상세페이지 카피까지, 브랜드와 병·의원의 격을 높이는 전담 제작 파트너입니다.</p>
-      <div class="hero-pillars">
-        <div class="pillar">
-          <strong>01 · NO SHOOTING NEEDED</strong>
-          <span>촬영 없이 보유 사진·자료만으로 제작</span>
-        </div>
-        <div class="pillar">
-          <strong>02 · FREE PILOT REEL</strong>
-          <span>계약 전 15초 맞춤 샘플 1편 선제작</span>
-        </div>
-        <div class="pillar">
-          <strong>03 · BRAND &amp; CLINIC FIT</strong>
-          <span>뷰티·커머스 전환부터 병·의원 심의까지</span>
-        </div>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-kicker">스튜디오 오르 · 무료 샘플 1편</div>
+      <h1 id="hero-title">촬영 없이 사진만으로,<br /><span class="accent">15초 맞춤 릴스 1편 무료 제작</span></h1>
+      <p class="hero-sub">병·의원·뷰티샵·스토어 사장님, 제품·매장 사진 2~3장만 보내면 <strong>3영업일 안에</strong> 완성본을 드립니다. 계약 전이어도 <strong>무료</strong>.</p>
+      <div class="hero-chips">
+        <span class="chip">1영업일 내 회신</span>
+        <span class="chip">상담 후 결제 의무 없음</span>
       </div>
-      <div class="cta-row">
-        <a class="btn btn-gold" href="https://open.kakao.com/o/sWYzSA1i" target="_blank" rel="noopener">1:1 카톡 무료 파일럿 신청</a>
-        <a class="btn btn-outline" href="https://kmong.com/@아틀리에유니" target="_blank" rel="noopener">크몽 서비스 상세 보기</a>
+      <div class="cta-stack">
+        <a class="btn btn-gold btn-full" href="#apply" data-track="hero_apply_click">무료 샘플 1편 신청하기</a>
+        <a class="btn btn-outline btn-full" href="https://open.kakao.com/o/sWYzSA1i" target="_blank" rel="noopener" data-track="hero_kakao_click">1:1 카톡 바로 문의</a>
       </div>
     </section>
 
-    <section class="pilot-box">
-      <div>
-        <h3>신규 파트너십 파일럿 제작 (15초 1편 무료)</h3>
-        <p>정식 계약 전, 보유하신 제품 사진이나 홈페이지 링크만으로 3영업일 내 15초 릴스 1편을 선제작해 드립니다. 결과물은 상업적으로 바로 활용하실 수 있습니다.</p>
-      </div>
-      <a class="btn btn-gold" href="https://open.kakao.com/o/sWYzSA1i" target="_blank" rel="noopener">무료 파일럿 제작 요청하기</a>
+    <section class="steps" aria-labelledby="steps-title">
+      <h2 id="steps-title" class="steps-title">무료 샘플 진행 4단계<span>계약 전 · 결제 없음</span></h2>
+      <ol class="steps-list">
+        <li><span class="step-n">01</span><div><strong>사진 전달</strong> — 제품·매장 사진 2~3장 또는 홈페이지·플레이스 링크를 보내주세요.</div></li>
+        <li><span class="step-n">02</span><div><strong>기획안 확인</strong> — 3초 후킹 자막과 구성을 먼저 보여드리고 확인받습니다.</div></li>
+        <li><span class="step-n">03</span><div><strong>제작·검수</strong> — 자막·모션·배경음을 입혀 만들고 수정 1회를 반영합니다.</div></li>
+        <li><span class="step-n">04</span><div><strong>납품</strong> — 3영업일 내 15초 세로 릴스 완성본(MP4)을 드립니다. 상업적 사용 가능.</div></li>
+      </ol>
     </section>
 
-    <section class="section">
+    <section class="section apply-section" id="apply" aria-labelledby="apply-title">
+      <div class="sec-head">
+        <span class="sec-num">무료 샘플 신청</span>
+        <h2 id="apply-title" class="sec-title">초간단 무료 샘플 신청 (3칸)</h2>
+        <p class="sec-sub">3칸만 채우고 버튼을 누르면 입력 내용이 <strong>클립보드에 자동 복사</strong>되고, 카카오톡 오픈채팅(또는 메일) 창이 바로 열립니다. 열린 창에 <strong>붙여넣기만</strong> 해 주세요.</p>
+      </div>
+      <form id="apply-form" class="apply-form" novalidate autocomplete="off">
+        <label class="field">
+          <span class="field-label">업체명 / 업종 <em>필수</em></span>
+          <input id="f-business" name="business" type="text" autocomplete="organization" placeholder="예: 파주365치과 / 치과" />
+        </label>
+        <label class="field">
+          <span class="field-label">연락처 (전화번호 또는 카톡 ID) <em>필수</em></span>
+          <input id="f-contact" name="contact" type="text" autocomplete="tel" placeholder="예: 010-0000-0000 또는 카톡 ID" />
+        </label>
+        <label class="field">
+          <span class="field-label">사진 또는 사이트 링크 <em class="opt">선택</em></span>
+          <textarea id="f-link" name="link" rows="2" placeholder="네이버 플레이스·인스타·홈페이지 주소 (사진 파일은 카톡·메일로 보내주세요)"></textarea>
+        </label>
+        <p class="apply-error" id="apply-error" role="alert" hidden>업체명/업종과 연락처를 입력해 주세요. (사진·링크는 선택)</p>
+        <div class="apply-actions">
+          <button type="button" class="btn btn-gold btn-full" id="btn-kakao" data-track="apply_kakao_click">내용 복사하고 카톡으로 보내기</button>
+          <button type="button" class="btn btn-outline btn-full" id="btn-mail" data-track="apply_mail_click">내용 복사하고 메일로 보내기</button>
+        </div>
+        <p class="apply-note">· 상담 후 결제 의무 없음 · 평일 10:00~18:00 (1영업일 내 회신) · 이메일 bge282@gmail.com</p>
+      </form>
+
+      <div class="copy-result" id="copy-result" hidden aria-live="polite">
+        <div class="copy-status" id="copy-status"></div>
+        <pre class="copy-preview" id="copy-preview"></pre>
+        <div class="copy-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="btn-recopy" data-track="apply_recopy_click">내용 다시 복사</button>
+          <a class="btn btn-gold btn-sm" id="link-kakao" href="https://open.kakao.com/o/sWYzSA1i" target="_blank" rel="noopener" data-track="apply_result_kakao_click">카카오 오픈채팅 열기</a>
+          <a class="btn btn-outline btn-sm" id="link-mail" href="mailto:bge282@gmail.com" data-track="apply_result_mail_click">메일 앱 열기</a>
+        </div>
+        <p class="copy-help">아직 전송된 것이 아닙니다 — 열린 카톡방(또는 메일)에 방금 복사된 내용을 붙여넣고 <strong>전송</strong>을 눌러주세요. 사진 파일도 그 창에 함께 첨부해 주시면 됩니다.</p>
+      </div>
+      <noscript>
+        <p class="apply-note">자바스크립트가 꺼져 있다면 <a href="https://open.kakao.com/o/sWYzSA1i" target="_blank" rel="noopener">1:1 카톡 오픈채팅</a> 또는 <a href="mailto:bge282@gmail.com">bge282@gmail.com</a>으로 보내주세요.</p>
+      </noscript>
+    </section>
+
+    <section class="section" id="reels" aria-labelledby="reels-title">
       <div class="sec-head">
         <span class="sec-num">01 / Selected Reels</span>
-        <h2 class="sec-title">업종별 숏폼 제작 레퍼런스</h2>
-        <p class="sec-sub">클리닉의 신뢰감부터 하이엔드 뷰티의 압도적 무드까지, 업종 결에 맞춰 완벽히 다르게 설계합니다.</p>
+        <h2 id="reels-title" class="sec-title">실제 납품 사례와 무드 컷 샘플</h2>
+        <p class="sec-sub">맨 위는 실제로 납품한 15초 완성본입니다. 나머지는 자막 없이 분위기와 톤을 보여드리는 짧은 <strong>무드 컷 샘플</strong>입니다.</p>
       </div>
       <div class="reel-grid">
-        <article class="reel-card">
+        <article class="reel-card reel-featured">
           <div class="video-wrap">
-            <video src="reel-clinic-premium.mp4" autoplay loop muted playsinline preload="metadata" controls style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+            <video class="reel-video" data-video="hospital" src="reel-hospital.mp4" poster="poster-hospital.webp" width="540" height="960" autoplay muted loop playsinline controls preload="metadata" aria-label="파주365치과 주말 진료 안내 15초 릴스 실제 완성본"></video>
           </div>
           <div class="reel-body">
-            <div class="reel-cat">Medical Brand Film · 15s</div>
-            <h3 class="reel-title">프리미엄 클리닉 원장님·진료실 브랜딩</h3>
-            <p class="reel-desc">과장·할인 없이 원장님의 신뢰감과 차분한 진료 공간의 격을 담아내는 에디토리얼 릴스입니다.</p>
+            <div class="reel-cat"><span class="tag tag-real">실제 납품 사례</span>15s · 파주365치과</div>
+            <h3 class="reel-title">주말 진료 안내 릴스 (15초 완성본)</h3>
+            <p class="reel-desc">"일요일 아침, 갑자기 이가 아프면?"으로 시작해 병원 소개·진료시간 안내·위치 안내로 이어지는 실제 납품 영상입니다. 자막·진료시간 카드·병원명 엔딩까지 모두 들어 있습니다.</p>
           </div>
         </article>
 
         <article class="reel-card">
           <div class="video-wrap">
-            <video src="reel-esthetic-spa.mp4" autoplay loop muted playsinline preload="metadata" controls style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+            <video class="reel-video" data-video="beauty" src="reel-beauty.mp4" poster="poster-beauty.webp" width="540" height="960" playsinline controls preload="none" aria-label="향수 제품 무드 컷 샘플 10초"></video>
+            <button type="button" class="reel-play" aria-label="영상 재생"><span>▶ 탭해서 재생 · 10s</span></button>
           </div>
           <div class="reel-body">
-            <div class="reel-cat">Esthetic &amp; Spa · 15s</div>
-            <h3 class="reel-title">프라이빗 에스테틱·스파 예약 유도 릴스</h3>
-            <p class="reel-desc">따뜻한 관리실 무드와 케어 디테일로 첫 방문 예약 문의를 끌어내는 뷰티샵 전용 릴스입니다.</p>
+            <div class="reel-cat"><span class="tag tag-mood">무드 컷 샘플</span>10s · AI 컷</div>
+            <h3 class="reel-title">향수·뷰티 제품 무드 컷</h3>
+            <p class="reel-desc">반짝이는 유리 파편과 향수병을 클로즈업한 10초 무드 컷입니다. 자막이 없는 AI 생성 컷으로, 제품의 분위기와 톤을 보여드립니다.</p>
           </div>
         </article>
 
         <article class="reel-card">
           <div class="video-wrap">
-            <video src="reel-hospital.mp4" autoplay loop muted playsinline preload="metadata" controls style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+            <video class="reel-video" data-video="clinic-premium" src="reel-clinic-premium.mp4" poster="poster-clinic-premium.webp" width="540" height="960" playsinline controls preload="none" aria-label="프리미엄 클리닉 원장님 무드 컷 샘플 5초"></video>
+            <button type="button" class="reel-play" aria-label="영상 재생"><span>▶ 탭해서 재생 · 5s</span></button>
           </div>
           <div class="reel-body">
-            <div class="reel-cat">Medical Info · 15s</div>
-            <h3 class="reel-title">병·의원 신뢰 중심 정보성 릴스</h3>
-            <p class="reel-desc">시술 전후·치료 효과 보장 문구 없이 원장님 설명과 진료 정보 중심으로 안전하게 설계합니다.</p>
+            <div class="reel-cat"><span class="tag tag-mood">무드 컷 샘플</span>5s · AI 컷</div>
+            <h3 class="reel-title">프리미엄 클리닉 원장님·진료실 무드</h3>
+            <p class="reel-desc">흰 가운의 원장님과 차분한 진료실을 담은 5초 무드 컷입니다. 자막이 없는 AI 생성 컷으로, 병·의원 톤을 보여드립니다.</p>
           </div>
         </article>
 
         <article class="reel-card">
           <div class="video-wrap">
-            <video src="reel-nail-salon.mp4" autoplay loop muted playsinline preload="metadata" controls style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+            <video class="reel-video" data-video="beauty-luxury" src="reel-beauty-luxury.mp4" poster="poster-beauty-luxury.webp" width="540" height="960" playsinline controls preload="none" aria-label="하이엔드 뷰티 골드 실크 무드 컷 샘플 5초"></video>
+            <button type="button" class="reel-play" aria-label="영상 재생"><span>▶ 탭해서 재생 · 5s</span></button>
           </div>
           <div class="reel-body">
-            <div class="reel-cat">Beauty Salon · 10s</div>
-            <h3 class="reel-title">하이엔드 네일·뷰티살롱 시그니처 릴스</h3>
-            <p class="reel-desc">샵 인테리어와 시술 결과물의 세련된 톤을 살려 저장·예약 전환을 높이는 살롱용 포맷입니다.</p>
+            <div class="reel-cat"><span class="tag tag-mood">무드 컷 샘플</span>5s · AI 컷</div>
+            <h3 class="reel-title">하이엔드 뷰티·향수 골드 실크 무드</h3>
+            <p class="reel-desc">골드 리퀴드와 초록 실크 모션으로 프리미엄 무드를 연출한 5초 무드 컷입니다. 자막이 없는 AI 생성 컷입니다.</p>
           </div>
         </article>
 
         <article class="reel-card">
           <div class="video-wrap">
-            <video src="reel-beauty-luxury.mp4" autoplay loop muted playsinline preload="metadata" controls style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+            <video class="reel-video" data-video="esthetic-spa" src="reel-esthetic-spa.mp4" poster="poster-esthetic-spa.webp" width="540" height="960" playsinline controls preload="none" aria-label="프라이빗 에스테틱 스파 무드 컷 샘플 4초"></video>
+            <button type="button" class="reel-play" aria-label="영상 재생"><span>▶ 탭해서 재생 · 4s</span></button>
           </div>
           <div class="reel-body">
-            <div class="reel-cat">Luxury Cosmetic · 10s</div>
-            <h3 class="reel-title">하이엔드 뷰티·향수 골드 실크 릴스</h3>
-            <p class="reel-desc">리퀴드 골드와 실크 모션, 입체 조명 연출로 브랜드의 프리미엄 가치를 각인시키는 시그니처 포맷입니다.</p>
+            <div class="reel-cat"><span class="tag tag-mood">무드 컷 샘플</span>4s · AI 컷</div>
+            <h3 class="reel-title">프라이빗 에스테틱·스파 무드</h3>
+            <p class="reel-desc">따뜻한 관리실과 드로퍼 클로즈업을 담은 4초 무드 컷입니다. 자막이 없는 AI 생성 컷입니다.</p>
           </div>
         </article>
 
         <article class="reel-card">
           <div class="video-wrap">
-            <video src="reel-beauty.mp4" autoplay loop muted playsinline preload="metadata" controls style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+            <video class="reel-video" data-video="nail-salon" src="reel-nail-salon.mp4" poster="poster-nail-salon.webp" width="540" height="960" playsinline controls preload="none" aria-label="하이엔드 네일 살롱 무드 컷 샘플 4초"></video>
+            <button type="button" class="reel-play" aria-label="영상 재생"><span>▶ 탭해서 재생 · 4s</span></button>
           </div>
           <div class="reel-body">
-            <div class="reel-cat">Beauty &amp; Commerce · 10s</div>
-            <h3 class="reel-title">3초 후킹 제품 무드·전환 릴스</h3>
-            <p class="reel-desc">제품 스틸컷만으로 제형감과 핵심 소구점을 압축해 인스타 릴스·광고 소재로 즉시 활용합니다.</p>
+            <div class="reel-cat"><span class="tag tag-mood">무드 컷 샘플</span>4s · AI 컷</div>
+            <h3 class="reel-title">하이엔드 네일·뷰티살롱 무드</h3>
+            <p class="reel-desc">손톱 케어 클로즈업으로 살롱의 세련된 톤을 보여주는 4초 무드 컷입니다. 자막이 없는 AI 생성 컷입니다.</p>
           </div>
         </article>
       </div>
+      <p class="reels-note">※ '무드 컷 샘플'은 자막 없이 분위기와 톤만 보여드리는 짧은 AI 제작 컷입니다. 실제 납품 영상에는 업체명·자막·정보 카드가 들어갑니다(맨 위 파주365치과 영상 참고).</p>
 
       <div class="feature-card">
         <div class="feature-media">
-          <img src="retainer-detail.png" alt="전환형 상세페이지 설계 샘플" />
+          <figure class="detail-shot detail-main">
+            <img src="detail-hero.webp" width="720" height="936" loading="lazy" alt="퓨어버블 초음파 세척기 상세페이지 샘플 — 첫 화면(히어로) 영역" />
+          </figure>
+          <div class="detail-thumbs">
+            <figure class="detail-shot">
+              <img src="detail-problem.webp" width="480" height="544" loading="lazy" alt="상세페이지 샘플 — 문제 제기 영역" />
+            </figure>
+            <figure class="detail-shot">
+              <img src="detail-features.webp" width="480" height="720" loading="lazy" alt="상세페이지 샘플 — 기능 소개 영역" />
+            </figure>
+          </div>
+          <p class="detail-cap">포트폴리오 샘플 · 퓨어버블 초음파 세척기<br />(가상 브랜드로 제작한 상세페이지 예시)</p>
         </div>
         <div class="feature-copy">
           <span class="sec-num">02 / Conversion Detail Page</span>
           <h3>클릭을 매출로 바꾸는 상세페이지 설계</h3>
-          <p>숏폼으로 유입된 고객이 이탈하지 않도록, 첫 화면 후킹부터 패키지 비교표·신뢰 근거·문의 버튼까지 구매 심리 흐름대로 재구성합니다.</p>
+          <p>숏폼으로 유입된 고객이 이탈하지 않도록, 첫 화면 후킹부터 문제 제기·기능 소개·신뢰 근거·문의 버튼까지 구매 심리 흐름대로 재구성합니다.</p>
           <ul class="feature-points">
             <li>상단 3초 핵심 베네피트·타깃 카피라이팅</li>
             <li>스펙 나열이 아닌 고객 페인포인트 기반 설득 구조</li>
-            <li>브랜드 톤앤매너에 맞춘 다크·럭셔리/클린 레이아웃</li>
+            <li>브랜드 톤앤매너에 맞춘 다크·럭셔리 / 클린 레이아웃</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="workflow" aria-labelledby="workflow-title">
       <div class="sec-head">
         <span class="sec-num">03 / Workflow</span>
-        <h2 class="sec-title">전담 제작 프로세스</h2>
+        <h2 id="workflow-title" class="sec-title">전담 제작 프로세스</h2>
         <p class="sec-sub">대표님과 실무자의 리소스를 쓰지 않고 자료 전달만으로 매주 꾸준한 업로드를 유지합니다.</p>
       </div>
       <div class="proc-grid">
@@ -641,19 +796,19 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="plans" aria-labelledby="plans-title">
       <div class="sec-head">
-        <span class="sec-num">04 / Retainer Plans</span>
-        <h2 class="sec-title">월간 전담 대행 기준 (VAT 별도)</h2>
-        <p class="sec-sub">파일럿 1편으로 퀄리티를 먼저 확인하신 뒤, 필요한 규모에 맞춰 시작하실 수 있습니다.</p>
+        <span class="sec-num">04 / Monthly Plans</span>
+        <h2 id="plans-title" class="sec-title">월간 제작 패키지 (VAT 별도)</h2>
+        <p class="sec-sub">무료 샘플 1편으로 퀄리티를 먼저 확인하신 뒤, 필요한 규모에 맞춰 시작하실 수 있습니다.</p>
       </div>
       <div class="plan-grid">
         <div class="plan-card">
           <div>
-            <div class="plan-label">Light</div>
-            <h3 class="plan-name">라이트</h3>
-            <div class="plan-price">월 80만 원</div>
-            <div class="plan-note">주 2회 안정적인 채널 운영</div>
+            <div class="plan-label">Standard</div>
+            <h3 class="plan-name">스탠다드</h3>
+            <div class="plan-price">99만 원 <small>/ 월 8편</small></div>
+            <div class="plan-note">월 8편 · 주 2회 업로드</div>
             <ul class="plan-list">
               <li>맞춤 숏폼 8편 제작 (릴스·쇼츠 겸용)</li>
               <li>업로드용 맞춤 썸네일 8종</li>
@@ -664,10 +819,10 @@
 
         <div class="plan-card featured">
           <div>
-            <div class="plan-label">Standard · 12월 론칭 파트너 월 100만 원</div>
-            <h3 class="plan-name">스탠다드</h3>
-            <div class="plan-price">월 120만 원</div>
-            <div class="plan-note">주 3회 노출 + 상세페이지 전환 개선</div>
+            <div class="plan-label">Deluxe · 추천</div>
+            <h3 class="plan-name">디럭스</h3>
+            <div class="plan-price">150만 원 <small>/ 월 12편</small></div>
+            <div class="plan-note">월 12편 · 주 3회 업로드</div>
             <ul class="plan-list">
               <li>맞춤 숏폼 12편 제작 + 기획·카피</li>
               <li>상세페이지·랜딩 월 1회 전환 개선</li>
@@ -680,23 +835,231 @@
           <div>
             <div class="plan-label">Premium</div>
             <h3 class="plan-name">프리미엄</h3>
-            <div class="plan-price">월 200만 원</div>
-            <div class="plan-note">전담 콘텐츠 + 광고 소재 풀세팅</div>
+            <div class="plan-price">200만 원 <small>/ 월 16편</small></div>
+            <div class="plan-note">월 16편 · 전담 콘텐츠 + 광고 소재</div>
             <ul class="plan-list">
-              <li>맞춤 숏폼 20편 전담 제작</li>
+              <li>맞춤 숏폼 16편 전담 제작</li>
               <li>상세페이지 풀 리뉴얼 1건 포함</li>
               <li>퍼포먼스 광고용 이미지 소재 5종</li>
             </ul>
           </div>
         </div>
       </div>
+      <p class="plan-foot-note">모든 금액은 부가세(VAT) 별도입니다. · 크몽 서비스 #924729에서도 같은 금액·편수 기준으로 월간 제작 패키지를 운영하고 있습니다.</p>
+      <div class="plan-cta">
+        <a class="btn btn-gold btn-full" href="#apply" data-track="plans_apply_click">무료 샘플 1편 신청하기</a>
+      </div>
     </section>
 
-
     <footer class="footer">
-      <span><strong>배경은</strong> | 스튜디오 오르</span>
-      <span>이메일: bge282@gmail.com · 카카오톡: <a href="https://open.kakao.com/o/sWYzSA1i" target="_blank" rel="noopener">1:1 오픈채팅</a></span>
+      <div><strong>배경은</strong> | 스튜디오 오르</div>
+      <div>이메일 <a href="mailto:bge282@gmail.com">bge282@gmail.com</a> · 카카오톡 <a href="https://open.kakao.com/o/sWYzSA1i" target="_blank" rel="noopener" data-track="footer_kakao_click">1:1 오픈채팅</a></div>
+      <div>응답 시간 평일 10:00~18:00 (1영업일 내 회신) · 상담 후 결제 의무 없음</div>
+      <p class="footer-small">크몽 #924729 월간 제작 서비스 안내</p>
     </footer>
   </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var KAKAO_URL = 'https://open.kakao.com/o/sWYzSA1i';
+      var MAIL_TO = 'bge282@gmail.com';
+      var PAGE_URL = 'https://282yuni.github.io/studio-or/';
+      var TRACK_KEY = 'studio_or_clicks_v1';
+      var UTM_KEY = 'studio_or_utm_v1';
+
+      /* ---------- UTM 기록 (외부 추적 코드 없이 브라우저 로컬에만 저장) ---------- */
+      function readUtm() {
+        try {
+          var q = new URLSearchParams(window.location.search);
+          var utm = { source: q.get('utm_source') || '', medium: q.get('utm_medium') || '', campaign: q.get('utm_campaign') || '' };
+          if (utm.source || utm.medium || utm.campaign) {
+            sessionStorage.setItem(UTM_KEY, JSON.stringify(utm));
+          }
+          var saved = sessionStorage.getItem(UTM_KEY);
+          return saved ? JSON.parse(saved) : utm;
+        } catch (e) { return { source: '', medium: '', campaign: '' }; }
+      }
+      var utm = readUtm();
+
+      /* ---------- 가벼운 로컬 클릭 카운트 (이 브라우저 localStorage에만 저장, 외부 전송 없음) ---------- */
+      function track(name) {
+        try {
+          var stats = {};
+          try { stats = JSON.parse(localStorage.getItem(TRACK_KEY) || '{}'); } catch (e) {}
+          stats[name] = (stats[name] || 0) + 1;
+          stats._last_event = name;
+          stats._last_time = new Date().toISOString();
+          if (utm.source) stats._utm_source = utm.source;
+          localStorage.setItem(TRACK_KEY, JSON.stringify(stats));
+        } catch (e) {}
+      }
+      document.addEventListener('click', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('[data-track]') : null;
+        if (el) track(el.getAttribute('data-track'));
+      });
+
+      /* ---------- 무료 샘플 신청 폼 ---------- */
+      var form = document.getElementById('apply-form');
+      var fBusiness = document.getElementById('f-business');
+      var fContact = document.getElementById('f-contact');
+      var fLink = document.getElementById('f-link');
+      var errorBox = document.getElementById('apply-error');
+      var resultBox = document.getElementById('copy-result');
+      var statusBox = document.getElementById('copy-status');
+      var previewBox = document.getElementById('copy-preview');
+      var btnKakao = document.getElementById('btn-kakao');
+      var btnMail = document.getElementById('btn-mail');
+      var btnRecopy = document.getElementById('btn-recopy');
+      var linkMail = document.getElementById('link-mail');
+
+      function buildText() {
+        var business = fBusiness.value.trim();
+        var contact = fContact.value.trim();
+        var link = fLink.value.trim();
+        var lines = [
+          '[스튜디오 오르 · 무료 샘플 1편 신청]',
+          '· 업체명/업종: ' + business,
+          '· 연락처: ' + contact,
+          '· 사진/사이트 링크: ' + (link || '추후 카톡으로 사진 전달 예정'),
+          '· 문의 페이지: ' + PAGE_URL
+        ];
+        if (utm.source || utm.medium) {
+          lines.push('· 유입: ' + [utm.source, utm.medium].filter(Boolean).join(' / '));
+        }
+        return lines.join('\n');
+      }
+
+      function buildMailto(text, business) {
+        var subject = '[무료 샘플 신청] ' + (business || '스튜디오 오르 무료 샘플');
+        return 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+      }
+
+      function validate() {
+        var ok = fBusiness.value.trim() !== '' && fContact.value.trim() !== '';
+        if (errorBox) errorBox.hidden = ok;
+        if (!ok) {
+          if (fBusiness.value.trim() === '') fBusiness.focus();
+          else fContact.focus();
+        }
+        return ok;
+      }
+
+      function copyText(text) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+          }
+        } catch (e) {}
+        return Promise.resolve(legacyCopy(text));
+      }
+
+      function legacyCopy(text) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '0';
+          ta.style.left = '0';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch (e) { return false; }
+      }
+
+      function showResult(method, copied, text) {
+        resultBox.hidden = false;
+        previewBox.textContent = text;
+        linkMail.setAttribute('href', buildMailto(text, fBusiness.value.trim()));
+
+        var msg = '';
+        if (method === 'kakao') {
+          msg = copied
+            ? '① 신청 내용을 클립보드에 복사했어요. ② 새 창에서 카카오 오픈채팅이 열립니다(안 열렸다면 아래 “카카오 오픈채팅 열기” 버튼). 채팅방에 붙여넣고 전송해 주세요.'
+            : '⚠️ 이 브라우저에서는 자동 복사가 막혔어요. 아래 신청 내용을 길게 눌러 전체 선택 → 복사한 뒤, 카카오 오픈채팅 창에 붙여넣어 주세요.';
+        } else {
+          msg = copied
+            ? '① 신청 내용을 클립보드에 복사했어요. ② 메일 앱이 열리면 본문이 자동으로 채워집니다(안 채워졌다면 붙여넣기). 제목·본문을 확인하고 전송해 주세요.'
+            : '⚠️ 이 브라우저에서는 자동 복사가 막혔어요. 아래 신청 내용을 길게 눌러 전체 선택 → 복사한 뒤, 메일 본문에 붙여넣어 주세요.';
+        }
+        statusBox.textContent = msg;
+        try { resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (e) { e.preventDefault(); });
+
+        btnKakao.addEventListener('click', function () {
+          if (!validate()) return;
+          var text = buildText();
+          // 사용자 제스처 안에서 새 창 열기 (팝업 차단 방지)
+          window.open(KAKAO_URL, '_blank', 'noopener');
+          copyText(text).then(function (copied) { showResult('kakao', copied, text); });
+        });
+
+        btnMail.addEventListener('click', function () {
+          if (!validate()) return;
+          var text = buildText();
+          var mailto = buildMailto(text, fBusiness.value.trim());
+          copyText(text).then(function (copied) { showResult('mail', copied, text); });
+          // 메일 앱 열기 (페이지는 그대로 유지)
+          window.location.href = mailto;
+        });
+
+        btnRecopy.addEventListener('click', function () {
+          var text = previewBox.textContent || '';
+          copyText(text).then(function (copied) {
+            statusBox.textContent = copied
+              ? '신청 내용을 다시 클립보드에 복사했어요. 열린 카톡방(또는 메일)에 붙여넣고 전송해 주세요.'
+              : '⚠️ 자동 복사가 막혔어요. 위 내용을 길게 눌러 전체 선택 → 복사해 주세요.';
+          });
+        });
+
+        [fBusiness, fContact].forEach(function (el) {
+          el.addEventListener('input', function () {
+            if (errorBox && !errorBox.hidden && fBusiness.value.trim() && fContact.value.trim()) errorBox.hidden = true;
+          });
+        });
+      }
+
+      /* ---------- 릴스 영상: 탭 재생 + 하나 재생 시 나머지 일시정지 ---------- */
+      var videos = Array.prototype.slice.call(document.querySelectorAll('video.reel-video'));
+      videos.forEach(function (video) {
+        var wrap = video.closest('.video-wrap');
+        var playBtn = wrap ? wrap.querySelector('.reel-play') : null;
+
+        if (playBtn) {
+          playBtn.addEventListener('click', function () {
+            video.play();
+          });
+        }
+        video.addEventListener('play', function () {
+          track('video_play_' + (video.getAttribute('data-video') || 'unknown'));
+          if (wrap) wrap.classList.add('is-playing');
+          videos.forEach(function (other) {
+            if (other !== video && !other.paused) other.pause();
+          });
+        });
+        video.addEventListener('pause', function () {
+          if (wrap && video.currentTime === 0) wrap.classList.remove('is-playing');
+        });
+        video.addEventListener('ended', function () {
+          if (wrap) wrap.classList.remove('is-playing');
+        });
+      });
+
+      // 검증용 (로컬에서만 읽는 통계)
+      window.__studioOrStats = function () {
+        try { return JSON.parse(localStorage.getItem(TRACK_KEY) || '{}'); } catch (e) { return {}; }
+      };
+    })();
+  </script>
 </body>
 </html>
